@@ -160,7 +160,7 @@ router.use('/iteration-01', (req, res, next) => {
   next()
 })
 
-router.all('*', (req, res, next) => {
+router.all('*path', (req, res, next) => {
   // Keep the request/session debug log readable by excluding base64 image contents.
   let now = new Date().toLocaleString("en-GB", { timeZone: "Europe/London" })
   let data = JSON.stringify(req.session.data, (key, value) => key === 'logoImage' ? '[Uploaded image omitted]' : value, 2)
@@ -168,7 +168,7 @@ router.all('*', (req, res, next) => {
   next()
 })
 
-router.get('/iteration-01/os-map-proxy/*', (req, res) => {
+router.get('/iteration-01/os-map-proxy/*path', (req, res) => {
   proxyOsMapRequest(req, res)
 })
 
